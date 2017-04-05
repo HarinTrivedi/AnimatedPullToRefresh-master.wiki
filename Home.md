@@ -1,16 +1,15 @@
-Welcome to the FABRevealMenu-master wiki!
+Welcome to the AnimatedPullToRefresh-master wiki!
 
-# FABRevealMenu
+# AnimatedPullToRefresh
 ***
-An simple general purpose UI library to create custom user defied menu in modern way with your favourite Floating action button. It incorporates lollipop circular reveal view with cool animations somewhat inspired from google material design guideline <https://material.google.com/components/buttons-floating-action-button.html#buttons-floating-action-button-transitions>
+An simple general purpose UI library to add pull to refresh functionality with cool header text animation, which provides different customizations which allows to change header text, animation, color animation etc. Choose combination of your choice and rock your app screen.
 ***
+
 ## Features
- * Supports api level 15(Ice-cream Sandwitch) and bove.
+ * Supports api level 15(Ice-cream Sandwich) and above.
  * Easy integration
  * Easy customisation
- * Simply binds menu resources
- * Allows to add dynamic items
- * Allows own custom view instead of menu
+ * Allows to customise text color, background color, animations etc of your choice.
 
 ***
 
@@ -31,28 +30,15 @@ An simple general purpose UI library to create custom user defied menu in modern
 ***
 ## How to integrate
 
-First update your project (top level) gradle file and append this code (**important!**)
-
-````
-allprojects {
-    repositories {
-        maven {
-            url "https://jitpack.io"
-        }
-        jcenter()
-    }
-}
-````
-
 1. Using gradle library dependency:
 
-  ````compile 'com.hlab.fabrevealmenu:fab-reveal-menu:1.0.2'````
+  ````com.hlab.animatedPullToRefresh:animated-pull-to-refresh-layout:1.0.0````
 
   **OR**
 
 2. Using gradle module dependency:
 
-  ````compile project(':fabrevealmenu')````
+  ````compile project(':AnimatedPullToRefreshLib')````
 
 ***
 ## How to use
@@ -62,54 +48,41 @@ Add namespace in layout like:
 
     xmlns:app="http://schemas.android.com/apk/res-auto"
 
-Use FABRevealMenu in xml layout like:
+Use AnimatedPullToRefresh in xml layout like:
 
-    <com.hlab.fabrevealmenu.view.FABRevealMenu
-        android:id="@+id/fabMenu"
+    <com.hlab.animatedPullToRefresh.AnimatedPullToRefreshLayout
+        android:id="@+id/pullToRefreshLayout"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_centerInParent="true"
-        app:animateItems="true/false"
-        app:menuBackgroundColor="@colorRes"
-        app:menuDirection="left/top/right/bottom"
-        app:menuRes="@menuRes"
-        app:menuTitleTextColor="@colorRes"
-        app:showOverlay="true/false"
-        app:showTitle="true/false"
-        app:overlayBackground="@colorRes"/>
+        app:animationSpeed="fast"
+        app:headerBackgroundColor="@color/colorWhite"
+        app:headerLoopAnimIteration="1"
+        app:headerLoopAnimation="zoom"
+        app:headerText="@string/str_loading"
+        app:headerTextAnimIteration="1"
+        app:headerTextAnimation="rotateCW"
+        app:headerTextColor="@color/colorLabelDark"
+        app:headerTextColorAnimationEnabled="true"
+        app:headerTextFontPath="font/Lobster.otf">
     
+    <!-- Your view -->
 
+    </com.hlab.animatedPullToRefresh.AnimatedPullToRefreshLayout>
 
-* By Code
-
-All attributes can also be set/altered by below methods:
-
-````
-    setMenu(@MenuRes) // set R.menu resourece
-    setMenuItems(ArrayList<FABMenuItem>) // set custom menu items
-    setOverlayBackground(@ColorRes) // change default overlay background color 
-    setMenuBackground(@ColorRes) // change menu background color 
-    setShowOverlay(boolean) // change overlay visibility : be careful to use this
-    setTitleVisible(boolean) // set menu item title visibility
-    setMenuTitleTextColor(@ColorRes) // change menu item text color
-    setMenuDirection(Direction) // change menu direction when showed : place FAB on screen properly to change directions
+* Inside Activity/Fragment
 
 ````
+... implements AnimatedPullToRefreshLayout.OnRefreshListener {
+...
+AnimatedPullToRefreshLayout mPullToRefreshLayout = (AnimatedPullToRefreshLayout) findViewById(R.id.pullToRefreshLayout);
+// Provide array of colors to add color animation of your choice 
+mPullToRefreshLayout.setColorAnimationArray(new int[]{Color.CYAN, Color.RED, Color.YELLOW, Color.MAGENTA});
+// Set refresh listener
+mPullToRefreshLayout.setOnRefreshListener(this);
+...
+}
 
-* Set custom view
-
-You can inflate custom view by two ways
-
-1. **app:menuCustomView="@layoutRes"** // you can get custom view object by calling getCustomView() on fabRevealMenu instance
-
-2. **setCustomView(View)**
-
-***
-
-## Thanks to
-
-1. ArcAnimator <https://github.com/asyl/ArcAnimator>
-2. CircularReveal <https://github.com/ozodrukh/CircularReveal>
+````
 
 ## More is coming, Enjoy and post issues/suggestion if you love to use this 👍 
 
@@ -117,7 +90,7 @@ You can inflate custom view by two ways
 
 ## LICENSE
 ````
-Copyright {2017} Harry's Lab
+Copyright 2017 Harry's Lab
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
