@@ -14,17 +14,25 @@ An simple general purpose UI library to add pull to refresh functionality with c
 ***
 
 ## Demo
-* Horizontal Menu
+* Simple demo 1
 
-![demo_horizontal](http://i.imgur.com/5bvlWoM.gif)
+![Simple demo 1](http://i.imgur.com/9VZF1p8.gif)
 
-* Vertical Menu
+* Simple demo 2
 
-![demo_horizontal](http://i.imgur.com/ZNl4FB2.gif)
+![Simple demo 2](http://i.imgur.com/339TOr9.gif)
 
-* Custom view in Menu
+* Custom fonts
 
-![demo_horizontal](http://i.imgur.com/IJIPWCJ.gif)
+![Custom fonts](http://i.imgur.com/6hKRJSu.gif)
+
+* Customize animation
+
+![Customize animation](http://i.imgur.com/TRaE2Dn.gif)
+
+* Customize animation iteration
+
+![Customize animation iteration](http://i.imgur.com/h3pI43s.gif)
 
 
 ***
@@ -42,7 +50,7 @@ An simple general purpose UI library to add pull to refresh functionality with c
 
 ***
 ## How to use
-* By xml
+* Inside layout xml
 
 Add namespace in layout like: 
 
