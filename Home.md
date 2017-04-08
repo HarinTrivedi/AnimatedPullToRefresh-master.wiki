@@ -50,9 +50,9 @@ An simple general purpose UI library to add pull to refresh functionality with c
 
 ***
 ## How to use
-* Inside layout xml
+_**1. Inside layout xml**_
 
-Add namespace in layout like: 
+Add namespace in layout like:
 
     xmlns:app="http://schemas.android.com/apk/res-auto"
 
@@ -79,17 +79,20 @@ Use AnimatedPullToRefresh in xml layout like:
 
 **Attributes**
 
-animationSpeed :  
-headerBackgroundColor : 
-headerLoopAnimation : 
-headerText : 
-headerTextAnimIteration : headerLoopAnimIteration : 
-headerTextAnimation : 
-headerTextColor : 
-headerTextFontPath : 
-headerTextColorAnimationEnabled : 
+* headerText : Text to display in header
+* animationSpeed : Slow / Fast
+* headerBackgroundColor : Background color of the header view 
+* headerLoopAnimation : zoom / fade
+* headerTextAnimation : rotateCW(clockwise) / rotateACW(anti-clockwise) / fade / zoom
+* headerTextColor : Color of the text inside the header
+* headerTextFontPath : Custom font path from assets
 
-* Inside Activity/Fragment
+* headerTextColorAnimationEnabled : To enable / disable color changing animation of text
+* headerTextAnimIteration : No of iteration to perform on single character animation (default 1)
+* headerLoopAnimIteration : No of iteration to perform on whole text animation (default11)
+
+
+_**2. Inside Activity/Fragment**_
 
 ````
 ... implements AnimatedPullToRefreshLayout.OnRefreshListener {
