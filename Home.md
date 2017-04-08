@@ -77,6 +77,18 @@ Use AnimatedPullToRefresh in xml layout like:
 
     </com.hlab.animatedPullToRefresh.AnimatedPullToRefreshLayout>
 
+**Attributes**
+
+animationSpeed :  
+headerBackgroundColor : 
+headerLoopAnimation : 
+headerText : 
+headerTextAnimIteration : headerLoopAnimIteration : 
+headerTextAnimation : 
+headerTextColor : 
+headerTextFontPath : 
+headerTextColorAnimationEnabled : 
+
 * Inside Activity/Fragment
 
 ````
