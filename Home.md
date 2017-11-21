@@ -40,7 +40,7 @@ An simple general purpose UI library to add pull to refresh functionality with c
 
 1. Using gradle library dependency:
 
-  ````com.hlab.animatedPullToRefresh:animated-pull-to-refresh-layout:1.0.0````
+  ````com.hlab.animatedPullToRefresh:animated-pull-to-refresh-layout:1.0.1````
 
   **OR**
 
@@ -71,7 +71,7 @@ Use AnimatedPullToRefresh in xml layout like:
         app:headerTextAnimation="rotateCW"
         app:headerTextColor="@color/colorLabelDark"
         app:headerTextColorAnimationEnabled="true"
-        app:headerTextFontPath="font/Lobster.otf">
+        app:headerTextFontFamily="@font/lobster"> // new font support
     
     <!-- Your view -->
 
@@ -90,7 +90,7 @@ Use AnimatedPullToRefresh in xml layout like:
 * headerTextColorAnimationEnabled : To enable / disable color changing animation of text
 * headerTextAnimIteration : No of iteration to perform on single character animation (default 1)
 * headerLoopAnimIteration : No of iteration to perform on whole text animation (default11)
-
+* headerTextFontFamily: Custom font family from font resource // New feature
 
 _**2. Inside Activity/Fragment**_
 
